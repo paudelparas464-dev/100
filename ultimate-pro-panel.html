@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ULTIMATE PRO PANEL - Samsung A17 6G</title>
+    <style>
+        :root {
+            --neon-green: #00ff00;
+            --dark-bg: #050505;
+            --panel-bg: #111111;
+            --accent-bg: #1a1a1a;
+            --text-gray: #aaaaaa;
+            --danger: #ff0000;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .ultimate-container {
+            width: 95%;
+            max-width: 600px;
+            background: var(--panel-bg);
+            border: 1px solid var(--neon-green);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 50px rgba(0, 255, 0, 0.1);
+            position: relative;
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 1px solid #333;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--neon-green);
+            margin: 0;
+            font-size: 1.8em;
+            letter-spacing: 3px;
+            text-shadow: 0 0 10px var(--neon-green);
+        }
+
+        .device-info {
+            font-size: 0.8em;
+            color: var(--text-gray);
+            margin-top: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: var(--accent-bg);
+            border: 1px solid #333;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8em;
+            transition: 0.3s;
+        }
+
+        .tab.active {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            background: rgba(0, 255, 0, 0.05);
+        }
+
+        .section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .module-box {
+            background: var(--accent-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border: 1px solid #222;
+        }
+
+        .module-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .module-title {
+            font-weight: bold;
+            color: var(--neon-green);
+            font-size: 1em;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 20px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 14px; width: 14px;
+            left: 3px; bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--neon-green); }
+        input:checked + .slider:before { transform: translateX(20px); }
+
+        .control-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .control-label { font-size: 0.9em; color: #ccc; }
+
+        input[type="range"] {
+            width: 60%;
+            accent-color: var(--neon-green);
+        }
+
+        .val-badge {
+            background: #000;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+            color: var(--neon-green);
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .log-area {
+            background: #000;
+            height: 100px;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: monospace;
+            font-size: 0.75em;
+            color: #0f0;
+            overflow-y: auto;
+            border: 1px solid #111;
+        }
+
+        .main-action {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #008000, #00ff00);
+            border: none;
+            border-radius: 12px;
+            color: black;
+            font-weight: bold;
+            font-size: 1.1em;
+            margin-top: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 255, 0, 0.3);
+        }
+
+        .main-action:active { transform: scale(0.98); }
+
+        .status-bar {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 0.75em;
+            color: var(--text-gray);
+        }
+
+        .pulse {
+            width: 8px; height: 8px;
+            background: var(--neon-green);
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 5px;
+            box-shadow: 0 0 10px var(--neon-green);
+            animation: pulse-glow 1.5s infinite;
+        }
+
+        @keyframes pulse-glow {
+            0% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.5; transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="ultimate-container">
+    <header>
+        <h1>PRO AIMBOT V2</h1>
+        <div class="device-info">SAMSUNG A17 6G | DISPLAY: 587 DPI</div>
+    </header>
+
+    <div class="tabs">
+        <div class="tab active" onclick="showSection('aim')">AIM ENGINE</div>
+        <div class="tab" onclick="showSection('track')">TRACKING</div>
+        <div class="tab" onclick="showSection('config')">DEVICE CFG</div>
+    </div>
+
+    <!-- AIM ENGINE SECTION -->
+    <div id="aim" class="section active">
+        <div class="module-box">
+            <div class="module-header">
+                <span class="module-title">AIM LOCK ENGINE</span>
+                <label class="switch"><input type="checkbox" id="aimlock-toggle"><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+                <span class="control-label">Lock Strength</span>
+                <input type="range" id="lock-strength" value="85">
+                <span class="val-badge" id="lock-val">85%</span>
+            </div>
+            <div class="control-row">
+                <span class="control-label">Head Priority</span>
+                <input type="range" id="head-priority" value="95">
+                <span class="val-badge" id="head-val">95%</span>
+            </div>
+        </div>
+
+        <div class="module-box">
+            <div class="module-header">
+                <span class="module-title">RECOIL CONTROL</span>
+                <label class="switch"><input type="checkbox" id="recoil-toggle" checked><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+                <span class="control-label">Stability</span>
+                <input type="range" id="recoil-strength" value="70">
+                <span class="val-badge" id="recoil-val">70%</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- TRACKING SECTION -->
+    <div id="track" class="section">
+        <div class="module-box">
+            <div class="module-header">
+                <span class="module-title">DYNAMIC AIM TRACK</span>
+                <label class="switch"><input type="checkbox" id="track-toggle"><span class="slider"></span></label>
+            </div>
+            <div class="control-row">
+                <span class="control-label">Smoothness</span>
+                <input type="range" id="track-smooth" value="90">
+                <span class="val-badge" id="smooth-val">0.9</span>
+            </div>
+            <div class="control-row">
+                <span class="control-label">Track Speed</span>
+                <input type="range" id="track-speed" value="65">
+                <span class="val-badge" id="speed-val">6.5x</span>
+            </div>
+        </div>
+        <div class="module-box">
+            <div class="module-header"><span class="module-title">AUTO-DRAG SHOT</span><label class="switch"><input type="checkbox"><span class="slider"></span></label></div>
+        </div>
+    </div>
+
+    <!-- CONFIG SECTION -->
+    <div id="config" class="section">
+        <div class="module-box">
+            <div class="module-title" style="margin-bottom:15px">SAMSUNG A17 OPTIMIZATION</div>
+            <div class="control-row">
+                <span class="control-label">Screen DPI</span>
+                <input type="number" value="587" style="background:#000; border:1px solid #333; color:#0f0; padding:5px; border-radius:4px; width:60px; text-align:center">
+            </div>
+            <div class="control-row">
+                <span class="control-label">Refresh Rate</span>
+                <span style="color:var(--neon-green)">120Hz Detected</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="log-area" id="log">
+        [SYSTEM] Initializing Pro Engine...<br>
+        [DEVICE] Samsung A17 6G Detected.<br>
+        [DPI] 587 DPI Calibration Applied.<br>
+        [READY] Waiting for activation...
+    </div>
+
+    <button class="main-action" id="master-btn">INITIALIZE SYSTEM</button>
+
+    <div class="status-bar">
+        <span><span class="pulse"></span> SERVICE: <span id="sys-status">STANDBY</span></span>
+        <span>VERSION: 4.2.0-ULTRA</span>
+    </div>
+</div>
+
+<script>
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    const log = document.getElementById('log');
+    function addLog(msg) {
+        const time = new Date().toLocaleTimeString().split(' ')[0];
+        log.innerHTML += `<br>[${time}] ${msg}`;
+        log.scrollTop = log.scrollHeight;
+    }
+
+    // Slider Listeners
+    const sliders = {
+        'lock-strength': 'lock-val',
+        'head-priority': 'head-val',
+        'recoil-strength': 'recoil-val',
+        'track-smooth': 'smooth-val',
+        'track-speed': 'speed-val'
+    };
+
+    Object.keys(sliders).forEach(id => {
+        document.getElementById(id).oninput = function() {
+            let val = this.value;
+            if(id === 'track-smooth') val = (val/100).toFixed(1);
+            if(id === 'track-speed') val = (val/10).toFixed(1) + 'x';
+            else if(!id.includes('track')) val += '%';
+            document.getElementById(sliders[id]).innerText = val;
+        };
+    });
+
+    const masterBtn = document.getElementById('master-btn');
+    const sysStatus = document.getElementById('sys-status');
+    let active = false;
+
+    masterBtn.onclick = () => {
+        active = !active;
+        if(active) {
+            addLog("AUTHENTICATING...");
+            setTimeout(() => {
+                addLog("ACCESS GRANTED.");
+                addLog("INJECTING AIM_TRACKER.DLL...");
+                addLog("AIM LOCK: ENGAGED.");
+                sysStatus.innerText = "RUNNING";
+                sysStatus.style.color = "#00ff00";
+                masterBtn.innerText = "TERMINATE SYSTEM";
+                masterBtn.style.background = "linear-gradient(45deg, #800000, #ff0000)";
+            }, 800);
+        } else {
+            addLog("DEACTIVATING MODULES...");
+            sysStatus.innerText = "STANDBY";
+            sysStatus.style.color = "white";
+            masterBtn.innerText = "INITIALIZE SYSTEM";
+            masterBtn.style.background = "linear-gradient(45deg, #008000, #00ff00)";
+        }
+    };
+
+    // Auto-Log on Toggles
+    document.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.onchange = function() {
+            const name = this.closest('.module-box').querySelector('.module-title').innerText;
+            addLog(`${name}: ${this.checked ? 'ENABLED' : 'DISABLED'}`);
+        };
+    });
+</script>
+
+</body>
+</html>
